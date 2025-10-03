@@ -51,9 +51,8 @@ X = pd.DataFrame([[age, gender_val, ap_hi, ap_lo, chol_val, gluc_val,
                    age_group_56_65, age_group_66plus]], columns=cols)
 
 # ---- Scale numeric features only ----
-numeric_cols = ["age", "ap_hi", "ap_lo", "cholesterol", "gluc", "bmi"]
-categorical_cols = ["gender","smoke","alco","active",
-                    "age_years","age_group_26-35","age_group_36-45",
+numeric_cols = ["age", "ap_hi", "ap_lo", "cholesterol", "gluc", "bmi", "age_years"]
+categorical_cols = ["gender","smoke","alco","active","age_group_26-35","age_group_36-45",
                     "age_group_46-55","age_group_56-65","age_group_66+"]
 
 X_numeric = X[numeric_cols]
