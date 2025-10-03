@@ -29,7 +29,7 @@ chol_val = {"Normal":1, "Above Normal":2, "Well Above Normal":3}[chol]
 gluc_val = {"Normal":1, "Above Normal":2, "Well Above Normal":3}[gluc]
 
 # Derived features
-age_years = age  # keep both 'age' and 'age_years' since model trained with both
+age_years = age
 bmi = weight / ((height/100)**2)
 
 # Age group one-hot encoding
@@ -50,8 +50,20 @@ X = pd.DataFrame([[age, gender_val, ap_hi, ap_lo, chol_val, gluc_val,
                    age_group_26_35, age_group_36_45, age_group_46_55,
                    age_group_56_65, age_group_66plus]], columns=cols)
 
-# ---- Scale numeric features ----
-X_scaled = scaler.transform(X)
+# ---- Scale numeric features only ----
+numeric_cols = ["age", "ap_hi", "ap_lo", "cholesterol", "gluc", "bmi"]
+categorical_cols = ["gender","smoke","alco","active",
+                    "age_years","age_group_26-35","age_group_36-45",
+                    "age_group_46-55","age_group_56-65","age_group_66+"]
+
+X_numeric = X[numeric_cols]
+X_categorical = X[categorical_cols]
+
+# Apply scaler only on numeric features
+X_scaled_numeric = scaler.transform(X_numeric)
+
+# Combine scaled numeric + categorical into final array
+X_scaled = np.concatenate([X_scaled_numeric, X_categorical.values], axis=1)
 
 # ---- Prediction ----
 pred = model.predict(X_scaled)[0]
@@ -62,3 +74,4 @@ if pred == 1:
     st.error(f"High risk of heart disease (Probability: {proba:.2f})")
 else:
     st.success(f"Low risk of heart disease (Probability: {proba:.2f})")
+
